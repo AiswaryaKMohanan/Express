@@ -1,0 +1,13 @@
+<h1>Search Authors</h1>
+<form action="/author" method="GET">
+    <label>Search</label>
+    <input type="text" name="name" value="<% if(locals.searchOptions != null){%><%= searchOptions  %><% } %>"/>
+    <button type="submit">Search</button>
+
+</form>
+
+<div>
+    <%authors?.forEach(element => { %>
+        <div><%= element.name %></div>
+ <% })  %>
+</div>
