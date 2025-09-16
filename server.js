@@ -10,7 +10,6 @@ app.use(expressLayout)
 app.set('layout', 'layouts/layout'); // looks for views/layouts/layput.ejs
 
 app.use(express.json());
-app.use(express.urlencoded({extended:true}))
 
 mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log('MongoDB Connected'))
@@ -24,19 +23,12 @@ mongoose.connect(process.env.MONGO_URI)
     
 // });
 
-const userRoute = require('./router/user');
-const common = require('./router/commonroute');
-const author = require('./router/author');
-const books = require('./router/book');
+const userRoute = require('./Express/router/user');
+const common = require('./Express/router/commonroute');
 
-
-
-
-app.use('/user',userRoute);
-app.use('/author',author);
-app.use('/books',books)
 app.use('/',common)
 
+app.use('/user',userRoute);
 
 
 app.listen(3000,(req,res)=>{
