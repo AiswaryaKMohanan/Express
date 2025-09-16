@@ -11,7 +11,6 @@ app.set('layout', 'layouts/layout'); // looks for views/layouts/layput.ejs
 
 app.use(express.json());
 
-
 mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log('MongoDB Connected'))
     .catch((err) => console.error('MongoDB Connection Error:', err));
